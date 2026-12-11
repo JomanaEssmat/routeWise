@@ -1,0 +1,58 @@
+[project]
+name = "routewise"
+version = "0.1.0"
+description = "RouteWise backend: FastAPI gateway, ML ETA engine and OR-Tools route optimizer"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.32",
+    "pydantic>=2.9",
+    "pydantic-settings>=2.6",
+    "sqlalchemy[asyncio]>=2.0.36",
+    "asyncpg>=0.30",
+    "geoalchemy2>=0.16",
+    "alembic>=1.14",
+    "redis>=5.2",
+    "numpy>=2.1",
+    "scipy>=1.14",
+    "lightgbm>=4.5",
+    "ortools>=9.11",
+    "pyjwt>=2.10",
+    "pwdlib[argon2]>=0.2",
+]
+
+[project.scripts]
+routewise-pipeline = "routewise.pipeline:main"
+
+[dependency-groups]
+data = [
+    "osmnx>=2.0",
+]
+dev = [
+    "pytest>=8.3",
+    "pytest-asyncio>=0.24",
+    "httpx>=0.28",
+    "ruff>=0.8",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/routewise"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+markers = ["integration: needs PostGIS and Redis running (docker compose up db redis)"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "ASYNC", "RUF"]

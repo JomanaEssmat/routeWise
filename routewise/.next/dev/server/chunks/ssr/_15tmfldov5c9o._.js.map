@@ -1,7 +1,0 @@
-{
-  "version": 3,
-  "sources": [],
-  "sections": [
-    {"offset": {"line": 3, "column": 0}, "map": {"version":3,"sources":["file:///home/z/my-project/routewise/app/ping/page.tsx"],"sourcesContent":["\"use client\";\nimport { useEffect, useState } from \"react\";\nexport default function Ping() {\n  const [n, setN] = useState(0);\n  useEffect(() => setN(1), []);\n  return <div style={{ padding: 40, color: \"white\", fontSize: 30 }}>PING {n}</div>;\n}\n"],"names":["Ping","n","setN","style","padding","color","fontSize"],"mappings":";;;;;AACA;AADA;;;AAEe,SAASA;IACtB,MAAM,CAACC,GAAGC,KAAK,GAAG,IAAA,iNAAQ,EAAC;IAC3B,IAAA,kNAAS,EAAC,IAAMA,KAAK,IAAI,EAAE;IAC3B,qBAAO,8OAAC;QAAIC,OAAO;YAAEC,SAAS;YAAIC,OAAO;YAASC,UAAU;QAAG;;YAAG;YAAML;;;;;;;AAC1E"}},
-    {"offset": {"line": 34, "column": 0}, "map": {"version":3,"sources":["file:///home/z/my-project/routewise/node_modules/next/src/server/route-modules/app-page/vendored/ssr/react-jsx-dev-runtime.ts"],"sourcesContent":["module.exports = (\n  require('../../module.compiled') as typeof import('../../module.compiled')\n).vendored['react-ssr']!.ReactJsxDevRuntime\n"],"names":["module","exports","require","vendored","ReactJsxDevRuntime"],"mappings":"AAAAA,OAAOC,OAAO,GACZC,QAAQ,4HACRC,QAAQ,CAAC,YAAY,CAAEC,kBAAkB","ignoreList":[0]}}]
-}

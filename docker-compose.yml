@@ -1,0 +1,67 @@
+# RouteWise: the whole stack with one command.
+#
+#   cp .env.example .env
+#   docker compose up --build        # web :3000, api :8000, postgis :5433, redis :6379
+#   docker compose up db redis       # only the data services, for local dev
+
+name: routewise
+
+services:
+  db:
+    image: postgis/postgis:16-3.5
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-routewise}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-routewise}
+      POSTGRES_DB: ${POSTGRES_DB:-routewise}
+    ports:
+      - "${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  api:
+    build: ./backend
+    environment:
+      RW_DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-routewise}:${POSTGRES_PASSWORD:-routewise}@db:5432/${POSTGRES_DB:-routewise}
+      RW_REDIS_URL: redis://redis:6379/0
+      RW_CORS_ORIGINS: '["http://localhost:${WEB_PORT:-3000}"]'
+      RW_LOG_LEVEL: ${RW_LOG_LEVEL:-INFO}
+    ports:
+      - "${API_PORT:-8000}:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  web:
+    build:
+      context: ./web
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8000}
+    ports:
+      - "${WEB_PORT:-3000}:3000"
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  pgdata:
+  redisdata:

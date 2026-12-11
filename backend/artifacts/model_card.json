@@ -1,0 +1,211 @@
+{
+  "version": "20261211",
+  "trained_at": "2026-12-11T16:21:07+00:00",
+  "model": "LightGBM quantile regression (P10, P50, P90) on actual / free-flow ratio",
+  "data": {
+    "source": "synthetic trips on the real Alexandria road graph (OpenStreetMap)",
+    "trips": 80000,
+    "train": 51987,
+    "validation": 9469,
+    "test": 18544,
+    "days": 60,
+    "test_days": 14,
+    "start_date": "2026-09-01"
+  },
+  "features": [
+    "freeflow_min",
+    "dist_km",
+    "straight_km",
+    "circuity",
+    "major_share",
+    "local_share",
+    "o_lat",
+    "o_lon",
+    "d_lat",
+    "d_lon",
+    "hour",
+    "dow",
+    "is_weekend"
+  ],
+  "trees": {
+    "q10": 367,
+    "q50": 342,
+    "q90": 205
+  },
+  "train_seconds": {
+    "q10": 5.3,
+    "q50": 6.5,
+    "q90": 3.8
+  },
+  "test": {
+    "mae_min": 2.012,
+    "mape": 0.0962,
+    "coverage_p10": 0.1244,
+    "coverage_p50": 0.4978,
+    "coverage_p90": 0.8819,
+    "interval_width_min": 5.147,
+    "median_actual_min": 18.64
+  },
+  "baselines": {
+    "freeflow": {
+      "label": "Free-flow drive time",
+      "mae_min": 7.639
+    },
+    "hourly": {
+      "label": "Free-flow x typical slowdown for the hour",
+      "mae_min": 2.909
+    }
+  },
+  "daily": [
+    {
+      "date": "2026-10-17",
+      "trips": 1378,
+      "mae_model": 1.943,
+      "mae_hourly": 2.864
+    },
+    {
+      "date": "2026-10-18",
+      "trips": 1362,
+      "mae_model": 1.943,
+      "mae_hourly": 2.563
+    },
+    {
+      "date": "2026-10-19",
+      "trips": 1316,
+      "mae_model": 2.078,
+      "mae_hourly": 2.676
+    },
+    {
+      "date": "2026-10-20",
+      "trips": 1274,
+      "mae_model": 2.034,
+      "mae_hourly": 2.657
+    },
+    {
+      "date": "2026-10-21",
+      "trips": 1301,
+      "mae_model": 2.017,
+      "mae_hourly": 2.627
+    },
+    {
+      "date": "2026-10-22",
+      "trips": 1287,
+      "mae_model": 2.058,
+      "mae_hourly": 2.956
+    },
+    {
+      "date": "2026-10-23",
+      "trips": 1346,
+      "mae_model": 2.022,
+      "mae_hourly": 4.052
+    },
+    {
+      "date": "2026-10-24",
+      "trips": 1370,
+      "mae_model": 2.078,
+      "mae_hourly": 2.969
+    },
+    {
+      "date": "2026-10-25",
+      "trips": 1328,
+      "mae_model": 1.939,
+      "mae_hourly": 2.648
+    },
+    {
+      "date": "2026-10-26",
+      "trips": 1285,
+      "mae_model": 2.0,
+      "mae_hourly": 2.59
+    },
+    {
+      "date": "2026-10-27",
+      "trips": 1330,
+      "mae_model": 2.074,
+      "mae_hourly": 2.693
+    },
+    {
+      "date": "2026-10-28",
+      "trips": 1312,
+      "mae_model": 1.975,
+      "mae_hourly": 2.681
+    },
+    {
+      "date": "2026-10-29",
+      "trips": 1306,
+      "mae_model": 2.122,
+      "mae_hourly": 2.893
+    },
+    {
+      "date": "2026-10-30",
+      "trips": 1349,
+      "mae_model": 1.893,
+      "mae_hourly": 3.801
+    }
+  ],
+  "calibration": [
+    {
+      "bin": "0\u201310",
+      "trips": 3465,
+      "p50": 0.509,
+      "p90": 0.886
+    },
+    {
+      "bin": "10\u201315",
+      "trips": 3515,
+      "p50": 0.497,
+      "p90": 0.886
+    },
+    {
+      "bin": "15\u201320",
+      "trips": 3214,
+      "p50": 0.488,
+      "p90": 0.875
+    },
+    {
+      "bin": "20\u201325",
+      "trips": 3037,
+      "p50": 0.5,
+      "p90": 0.892
+    },
+    {
+      "bin": "25\u201330",
+      "trips": 2281,
+      "p50": 0.501,
+      "p90": 0.886
+    },
+    {
+      "bin": "30\u201340",
+      "trips": 2522,
+      "p50": 0.501,
+      "p90": 0.874
+    },
+    {
+      "bin": "40+",
+      "trips": 510,
+      "p50": 0.457,
+      "p90": 0.833
+    }
+  ],
+  "importance": [
+    {
+      "group": "Time of day",
+      "share": 0.423
+    },
+    {
+      "group": "Road types on the route",
+      "share": 0.1874
+    },
+    {
+      "group": "Pickup and drop-off area",
+      "share": 0.1735
+    },
+    {
+      "group": "Day of week",
+      "share": 0.1658
+    },
+    {
+      "group": "Trip length",
+      "share": 0.0503
+    }
+  ]
+}
